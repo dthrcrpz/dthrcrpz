@@ -1,20 +1,8 @@
 ---
-import General from '../layouts/General.astro'
-import Hero from '../components/pages/index/Hero.svelte'
-import About from '../components/pages/index/About.svelte'
-import Technicalities from '../components/pages/index/Technicalities.svelte'
-import Projects from '../components/pages/index/Projects.svelte'
-import Thanks from '../components/pages/index/Thanks.svelte'
-import Connect from '../components/pages/index/Connect.svelte'
+import Base from '../layouts/Base.astro'
 ---
-
-<General>
-	<div class="page-index">
-		<Hero/>
-		<About/>
-		<Technicalities/>
-		<!-- <Projects/> -->
-		<!-- <Thanks client:load/> -->
-		<Connect client:visible/>
-	</div>
-</General>
+<Base>
+  <main id="top" class="wrap">
+    <h1>Deither Corpuz</h1>
+  </main>
+</Base>

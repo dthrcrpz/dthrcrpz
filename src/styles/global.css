@@ -1,0 +1,79 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #f3efe6;
+  --ink: #171614;
+  --muted: #6b665d;
+  --line: #d9d3c6;
+  --line-strong: #b9b1a2;
+  --accent: #0e7490;
+  --accent-ink: #0e7490;
+  --accent-on: #fff;
+  --hover: #ebe6da;
+
+  --display: Georgia, serif;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+body {
+  font: 17px/1.6 var(--body);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

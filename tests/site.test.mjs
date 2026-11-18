@@ -1,0 +1,24 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+
+const dist = new URL('../dist/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
+const page = (p = 'index.html') => readFileSync(join(dist, p), 'utf8')
+
+const walk = dir => readdirSync(dir).flatMap(f => {
+  const p = join(dir, f)
+  return statSync(p).isDirectory() ? walk(p) : [p]
+})
+
+test('builds a single page with no old stack', () => {
+  assert.ok(existsSync(join(dist, 'index.html')))
+  for (const f of walk(dist).filter(f => /\.(html|css|js)$/.test(f))) {
+    const src = readFileSync(f, 'utf8')
+    for (const bad of ['tailwind', 'svelte', 'aos.js', 'scrollreveal', 'fonts.googleapis']) {
+      assert.ok(!src.includes(bad), `${bad} found in ${f}`)
+    }
+  }
+  assert.ok(!existsSync(join(dist, 'blogs')))
+  assert.ok(!existsSync(join(dist, 'ui-kit')))
+})
