@@ -22,3 +22,5 @@ pnpm-debug.log*
 # firebase
 .firebaserc
 .firebase/
+# astro
+.astro/

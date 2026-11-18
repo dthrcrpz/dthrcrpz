@@ -22,8 +22,6 @@ html {
   --accent-on: #fff;
   --hover: #ebe6da;
 
-  --display: Georgia, serif;
-  --body: system-ui, sans-serif;
   --mono: ui-monospace, monospace;
 
   color-scheme: light;
@@ -76,4 +74,12 @@ textarea {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }

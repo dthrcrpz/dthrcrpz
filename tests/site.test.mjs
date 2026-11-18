@@ -22,3 +22,11 @@ test('builds a single page with no old stack', () => {
   assert.ok(!existsSync(join(dist, 'blogs')))
   assert.ok(!existsSync(join(dist, 'ui-kit')))
 })
+
+test('fonts are self-hosted and preloaded', () => {
+  assert.ok(walk(dist).some(f => f.endsWith('.woff2')), 'no woff2 in dist')
+  const html = page()
+  assert.match(html, /<link rel="preload" href="[^"]+\.woff2" as="font"/)
+  assert.match(html, /Gloock/)
+  assert.match(html, /Public Sans/)
+})
