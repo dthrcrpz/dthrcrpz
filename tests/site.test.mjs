@@ -30,3 +30,8 @@ test('fonts are self-hosted and preloaded', () => {
   assert.match(html, /Gloock/)
   assert.match(html, /Public Sans/)
 })
+
+test('comic code is bundled for the small labels', () => {
+  assert.match(page(), /@font-face\{font-family:"?Comic Code/)
+  assert.ok(!existsSync(join(dist, 'fonts')), 'old public/fonts still copied')
+})

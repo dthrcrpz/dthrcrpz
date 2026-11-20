@@ -23,5 +23,17 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
     },
+    {
+      provider: fontProviders.local(),
+      name: 'Comic Code',
+      cssVariable: '--mono',
+      fallbacks: ['ui-monospace', 'monospace'],
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/ComicCodeLigatures-Regular.woff2'], weight: 400, style: 'normal' },
+          { src: ['./src/assets/fonts/ComicCodeLigatures-SemiBold.woff2'], weight: 600, style: 'normal' },
+        ],
+      },
+    },
   ],
 })
