@@ -81,3 +81,12 @@ h3 {
   font-weight: 400;
   letter-spacing: -0.025em;
 }
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+a:hover {
+  color: var(--accent-ink);
+}
