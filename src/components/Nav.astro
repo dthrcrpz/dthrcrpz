@@ -1,0 +1,59 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#weekends', label: 'Weekends' },
+  { href: '#contact', label: 'Contact' },
+]
+---
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top" aria-label="Deither Corpuz, home">
+      <svg viewBox="0 0 436 383" aria-hidden="true"><use href="#dthr" /></svg>
+    </a>
+    <div class="navr">
+      <ul class="mono">
+        {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+  }
+  .mark {
+    display: block;
+    width: 40px;
+    color: var(--accent);
+    transition: color 0.3s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .mark svg {
+    width: 100%;
+    height: auto;
+  }
+  .mark:hover {
+    color: var(--ink);
+    transform: rotate(-6deg) scale(1.06);
+  }
+  .navr {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+</style>

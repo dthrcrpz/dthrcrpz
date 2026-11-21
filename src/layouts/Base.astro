@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets'
+import Logo from '../components/Logo.astro'
 import '../styles/global.css'
 
 interface Props {
@@ -24,6 +25,7 @@ const {
     <Font cssVariable="--mono" />
   </head>
   <body>
+    <Logo />
     <slot />
   </body>
 </html>
