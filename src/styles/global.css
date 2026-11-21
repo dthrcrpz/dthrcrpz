@@ -25,6 +25,20 @@ html {
   color-scheme: light;
 }
 
+[data-mode='dark'] {
+  --bg: #16150f;
+  --ink: #ece6d9;
+  --muted: #9a9384;
+  --line: #2b2922;
+  --line-strong: #4a463b;
+  --accent: #2fb8d0;
+  --accent-ink: #5ccfe2;
+  --accent-on: #0d0c09;
+  --hover: #1e1d17;
+
+  color-scheme: dark;
+}
+
 body {
   font: 17px/1.6 var(--body);
   background: var(--bg);
