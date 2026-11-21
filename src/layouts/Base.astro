@@ -20,6 +20,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <Font cssVariable="--display" preload />
     <Font cssVariable="--body" preload />
     <Font cssVariable="--mono" />
@@ -27,5 +28,8 @@ const {
   <body>
     <Logo />
     <slot />
+    <script>
+      requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')))
+    </script>
   </body>
 </html>

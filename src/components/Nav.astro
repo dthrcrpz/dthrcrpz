@@ -36,6 +36,13 @@ const links = [
     width: 100%;
     height: auto;
   }
+  :global(.js) .mark svg {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.6, 0, 0.2, 1) 0.1s;
+  }
+  :global(.ready) .mark svg {
+    clip-path: inset(0);
+  }
   .mark:hover {
     color: var(--ink);
     transform: rotate(-6deg) scale(1.06);
