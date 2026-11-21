@@ -9,7 +9,22 @@ export function wireToggle(btn) {
   if (!root.dataset.mode) root.dataset.mode = initialMode(null, matchMedia('(prefers-color-scheme: dark)').matches)
   sync()
   btn.addEventListener('click', () => {
-    root.dataset.mode = nextMode(root.dataset.mode)
-    sync()
+    const flip = () => {
+      root.dataset.mode = nextMode(root.dataset.mode)
+      sync()
+    }
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip()
+
+    // grow the new theme out of the button
+    const b = btn.getBoundingClientRect()
+    const x = b.left + b.width / 2
+    const y = b.top + b.height / 2
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    document.startViewTransition(flip).ready.then(() =>
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+      ),
+    )
   })
 }

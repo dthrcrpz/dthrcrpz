@@ -104,3 +104,9 @@ h3 {
 a:hover {
   color: var(--accent-ink);
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
