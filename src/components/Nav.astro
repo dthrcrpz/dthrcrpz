@@ -15,9 +15,20 @@ const links = [
       <ul class="mono">
         {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
+      <button class="mode" id="mode" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+        </svg>
+      </button>
     </div>
   </nav>
 </div>
+
+<script>
+  import { wireToggle } from '../scripts/theme.js'
+  wireToggle(document.getElementById('mode'))
+</script>
 
 <style>
   .nav {
@@ -62,5 +73,27 @@ const links = [
     align-items: center;
     min-height: 44px;
     text-decoration: none;
+  }
+  .mode {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.3s;
+  }
+  .mode:hover {
+    border-color: var(--accent);
+  }
+  .mode svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  :global([data-mode='dark']) .mode svg {
+    transform: rotate(180deg);
   }
 </style>
