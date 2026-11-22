@@ -1,0 +1,55 @@
+---
+const takes = [
+  { list: 'Specs, tests, tokens, agents.', punch: 'I keep them all in line.' },
+  { list: 'Toasts, bento grids, waffles, chips, breadcrumbs and kebabs.', punch: 'I serve them all.' },
+]
+const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
+---
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow mono">Deither Corpuz · full-stack web developer</p>
+    <h1 class="say" aria-label={label}>
+      {takes.map(t => (
+        <span class="take" aria-hidden="true">
+          <span class="list">{t.list}</span>
+          <span class="punch">{t.punch}</span>
+        </span>
+      ))}
+    </h1>
+  </div>
+</header>
+
+<style>
+  .hero {
+    padding: clamp(56px, 12vh, 130px) 0 clamp(64px, 12vh, 120px);
+  }
+  .eyebrow {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .say {
+    display: grid;
+    gap: 0.5em;
+    line-height: 0.98;
+  }
+  .take,
+  .list,
+  .punch {
+    display: block;
+  }
+  .list {
+    letter-spacing: 0.015em;
+    word-spacing: 0.08em;
+    font-size: clamp(24px, 3.3vw, 44px);
+    line-height: 1.15;
+    color: var(--muted);
+    margin-bottom: 0.3em;
+    max-width: 24ch;
+  }
+  .punch {
+    font-size: clamp(44px, 7.4vw, 108px);
+    letter-spacing: -0.02em;
+  }
+</style>

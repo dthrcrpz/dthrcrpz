@@ -43,3 +43,20 @@ test('theme script runs before any css', () => {
   assert.ok(theme > -1, 'no theme bootstrap in head')
   assert.ok(css === -1 || theme < css, 'theme script comes after css')
 })
+
+const TAKES = [
+  'Specs, tests, tokens, agents.',
+  'I keep them all in line.',
+  'Toasts, bento grids, waffles, chips, breadcrumbs and kebabs.',
+  'I serve them all.',
+]
+
+test('headline reads as one plain sentence to screen readers', () => {
+  const h1 = page().match(/<h1[^>]*>/)?.[0] ?? ''
+  assert.ok(h1.includes(`aria-label="${TAKES.join(' ')}"`), h1)
+})
+
+test('both headline takes are in the html, no js needed', () => {
+  const text = page().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  for (const t of TAKES) assert.ok(text.includes(t), t)
+})
