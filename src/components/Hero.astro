@@ -19,6 +19,11 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
   </div>
 </header>
 
+<script>
+  import { wireHeadline } from '../scripts/headline.js'
+  wireHeadline(document.querySelector('.say'))
+</script>
+
 <style>
   .hero {
     padding: clamp(56px, 12vh, 130px) 0 clamp(64px, 12vh, 120px);
@@ -51,5 +56,18 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
   .punch {
     font-size: clamp(44px, 7.4vw, 108px);
     letter-spacing: -0.02em;
+  }
+  .say :global(.w) {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .say :global(.w > span) {
+    display: inline-block;
+  }
+  .say :global(.acc) {
+    color: var(--accent);
   }
 </style>
