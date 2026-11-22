@@ -12,6 +12,9 @@ export function wireToggle(btn) {
     const flip = () => {
       root.dataset.mode = nextMode(root.dataset.mode)
       sync()
+      try {
+        localStorage.setItem('dthr-mode', root.dataset.mode)
+      } catch (e) {}
     }
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip()
 

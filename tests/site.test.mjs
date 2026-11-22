@@ -35,3 +35,11 @@ test('comic code is bundled for the small labels', () => {
   assert.match(page(), /@font-face\{font-family:"?Comic Code/)
   assert.ok(!existsSync(join(dist, 'fonts')), 'old public/fonts still copied')
 })
+
+test('theme script runs before any css', () => {
+  const head = page().split('</head>')[0]
+  const theme = head.indexOf('dthr-mode')
+  const css = head.search(/<link rel="stylesheet"|<style/)
+  assert.ok(theme > -1, 'no theme bootstrap in head')
+  assert.ok(css === -1 || theme < css, 'theme script comes after css')
+})

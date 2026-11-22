@@ -20,7 +20,16 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      // set the theme before anything paints, so dark mode never flashes white
+      ;(() => {
+        const r = document.documentElement
+        let s = null
+        try { s = localStorage.getItem('dthr-mode') } catch (e) {}
+        r.dataset.mode = s === 'dark' || s === 'light' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        r.classList.add('js')
+      })()
+    </script>
     <Font cssVariable="--display" preload />
     <Font cssVariable="--body" preload />
     <Font cssVariable="--mono" />
