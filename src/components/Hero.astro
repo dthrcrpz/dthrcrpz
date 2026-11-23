@@ -67,6 +67,27 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
   .say :global(.w > span) {
     display: inline-block;
   }
+  :global(.js) .say :global(.w > span) {
+    transform: translateY(110%);
+  }
+  :global(.js) .say :global(.take.on .w > span) {
+    transform: none;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--d) * 45ms);
+  }
+  :global(.js) .say.reset :global(.w > span) {
+    transition: none;
+  }
+  /* until the script wraps the words, keep the raw text hidden.
+     if the script never runs, show it anyway after a moment */
+  :global(.js) .say:not(.wired) .take {
+    opacity: 0;
+    animation: show 0s 2.5s forwards;
+  }
+  @keyframes show {
+    to {
+      opacity: 1;
+    }
+  }
   .say :global(.acc) {
     color: var(--accent);
   }

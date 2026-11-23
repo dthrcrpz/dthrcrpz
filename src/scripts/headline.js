@@ -21,7 +21,28 @@ function wrapWords(take) {
   }
 }
 
+const TAKE_AT = [80, 1500]
+
 export function wireHeadline(say) {
   const takes = [...say.querySelectorAll('.take')]
   takes.forEach(wrapWords)
+  say.classList.add('wired')
+
+  let timers = []
+  const play = () => {
+    timers.forEach(clearTimeout)
+    timers = []
+    // snap everything back down without animating, then play again
+    say.classList.add('reset')
+    takes.forEach(t => t.classList.remove('on'))
+    void say.offsetWidth
+    say.classList.remove('reset')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      takes.forEach(t => t.classList.add('on'))
+      return
+    }
+    takes.forEach((t, i) => timers.push(setTimeout(() => t.classList.add('on'), TAKE_AT[i])))
+  }
+  play()
+  return play
 }
