@@ -16,12 +16,13 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
         </span>
       ))}
     </h1>
+    <p class="hint mono muted" aria-hidden="true">↺ click the headline to play it again</p>
   </div>
 </header>
 
 <script>
   import { wireHeadline } from '../scripts/headline.js'
-  wireHeadline(document.querySelector('.say'))
+  wireHeadline(document.querySelector('.say'), document.querySelector('.hint'))
 </script>
 
 <style>
@@ -83,6 +84,16 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
   :global(.js) .say:not(.wired) .take {
     opacity: 0;
     animation: show 0s 2.5s forwards;
+  }
+  .hint {
+    margin-top: 14px;
+  }
+  :global(.js) .hint {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  :global(.js) .hint:global(.show) {
+    opacity: 1;
   }
   @keyframes show {
     to {

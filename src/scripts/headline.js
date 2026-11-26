@@ -22,8 +22,9 @@ function wrapWords(take) {
 }
 
 const TAKE_AT = [80, 1500]
+const HINT_AT = 3200
 
-export function wireHeadline(say) {
+export function wireHeadline(say, hint) {
   const takes = [...say.querySelectorAll('.take')]
   takes.forEach(wrapWords)
   say.classList.add('wired')
@@ -35,13 +36,16 @@ export function wireHeadline(say) {
     // snap everything back down without animating, then play again
     say.classList.add('reset')
     takes.forEach(t => t.classList.remove('on'))
+    hint?.classList.remove('show')
     void say.offsetWidth
     say.classList.remove('reset')
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       takes.forEach(t => t.classList.add('on'))
+      hint?.classList.add('show')
       return
     }
     takes.forEach((t, i) => timers.push(setTimeout(() => t.classList.add('on'), TAKE_AT[i])))
+    if (hint) timers.push(setTimeout(() => hint.classList.add('show'), HINT_AT))
   }
   say.addEventListener('click', play)
   say.addEventListener('keydown', e => {
