@@ -60,3 +60,8 @@ test('both headline takes are in the html, no js needed', () => {
   const text = page().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
   for (const t of TAKES) assert.ok(text.includes(t), t)
 })
+
+test('lede says the AI line', () => {
+  const text = page().replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+  assert.ok(text.includes("I'm Deither Corpuz. I pick the stack that fits the problem, and I ship with AI agents at my side, reviewing every line."))
+})

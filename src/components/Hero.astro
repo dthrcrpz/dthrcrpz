@@ -7,7 +7,7 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
 ---
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow mono">Deither Corpuz · full-stack web developer</p>
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>Deither Corpuz · full-stack web developer</p>
     <h1 class="say" aria-label={label} title="Play it again" tabindex="0">
       {takes.map(t => (
         <span class="take" aria-hidden="true">
@@ -17,6 +17,9 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
       ))}
     </h1>
     <p class="hint mono muted" aria-hidden="true">↺ click the headline to play it again</p>
+    <p class="lede" data-r>
+      I'm Deither Corpuz. I pick the stack that fits the problem, and <b>I ship with AI agents at my side</b>, reviewing every line.
+    </p>
   </div>
 </header>
 
@@ -34,6 +37,42 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
     gap: 10px;
     align-items: center;
     margin-bottom: 22px;
+  }
+  .dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%,
+    to {
+      transform: scale(3.5);
+      opacity: 0;
+    }
+  }
+  .lede {
+    max-width: 44ch;
+    font-size: clamp(19px, 2.1vw, 24px);
+    line-height: 1.45;
+    margin-top: 36px;
+  }
+  .lede b {
+    font-weight: 600;
+    color: var(--accent-ink);
   }
   .say {
     cursor: pointer;
