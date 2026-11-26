@@ -43,6 +43,12 @@ export function wireHeadline(say) {
     }
     takes.forEach((t, i) => timers.push(setTimeout(() => t.classList.add('on'), TAKE_AT[i])))
   }
+  say.addEventListener('click', play)
+  say.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    e.preventDefault()
+    play()
+  })
   play()
   return play
 }
