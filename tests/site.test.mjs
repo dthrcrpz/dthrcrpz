@@ -65,3 +65,12 @@ test('lede says the AI line', () => {
   const text = page().replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
   assert.ok(text.includes("I'm Deither Corpuz. I pick the stack that fits the problem, and I ship with AI agents at my side, reviewing every line."))
 })
+
+const section = id => page().match(new RegExp(String.raw`<section[^>]*id="${id}"[\s\S]*?</section>`))?.[0] ?? ''
+
+test('about mentions weekends but no frameworks', () => {
+  const about = section('about')
+  assert.match(about, /On weekends I make games and apps in Unity, C# and Rust, just for fun\./)
+  assert.match(about, /Since late 2025/)
+  for (const fw of ['Laravel', 'Vue', 'TypeScript']) assert.ok(!about.includes(fw), fw)
+})
