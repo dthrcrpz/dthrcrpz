@@ -1,0 +1,16 @@
+---
+import Section from './Section.astro'
+---
+<Section id="about" n="01" label="About">
+  <div class="about" data-r>
+    <h2 id="about-h">I ship web apps, and I review every line.</h2>
+  </div>
+</Section>
+
+<style>
+  .about :global(p) {
+    max-width: 60ch;
+    margin-bottom: 16px;
+    font-size: 19px;
+  }
+</style>

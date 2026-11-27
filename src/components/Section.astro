@@ -1,0 +1,39 @@
+---
+interface Props {
+  id: string
+  n: string
+  label: string
+}
+const { id, n, label } = Astro.props
+---
+<section class="s" id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap sec">
+    <p class="label mono muted">{n} / {label}</p>
+    <div class="body"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .s {
+    padding: clamp(56px, 9vh, 96px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .sec {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+  }
+  .label {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+  .body {
+    min-width: 0;
+  }
+  .body :global(h2) {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.05;
+    margin-bottom: 22px;
+  }
+</style>
