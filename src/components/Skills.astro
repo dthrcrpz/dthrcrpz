@@ -1,0 +1,48 @@
+---
+import Section from './Section.astro'
+
+const groups = [
+  { name: 'Languages', items: ['TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML', 'CSS / SCSS'] },
+  { name: 'Frameworks', items: ['Laravel', 'Vue', 'Nuxt', 'Node.js', 'AdonisJS', 'Svelte', 'Astro', 'Tailwind'] },
+  { name: 'Data and infra', items: ['MySQL', 'Redis', 'Linux', 'Nginx', 'AWS', 'Firebase', 'Git'] },
+  { name: 'How I work with AI', items: ['Claude Code', 'Claude API', 'MCP', 'Agentic workflows', 'Spec-driven', 'TDD'] },
+]
+---
+<Section id="skills" n="02" label="Skills">
+  <h2 id="skills-h" data-r>What I work with</h2>
+  <div class="skills">
+    {groups.map(g => (
+      <div data-r>
+        <h3 class="mono">{g.name}</h3>
+        <ul>{g.items.map(i => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 40px;
+  }
+  h3 {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    font-size: 19px;
+  }
+  li:not(:last-child)::after {
+    content: '/';
+    color: var(--line-strong);
+    margin: 0 10px;
+  }
+</style>

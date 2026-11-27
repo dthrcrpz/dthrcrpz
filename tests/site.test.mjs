@@ -74,3 +74,9 @@ test('about mentions weekends but no frameworks', () => {
   assert.match(about, /Since late 2025/)
   for (const fw of ['Laravel', 'Vue', 'TypeScript']) assert.ok(!about.includes(fw), fw)
 })
+
+test('skills lists the four work groups', () => {
+  const skills = section('skills')
+  for (const h of ['Languages', 'Frameworks', 'Data and infra', 'How I work with AI']) assert.ok(skills.includes(h), h)
+  for (const s of ['Laravel', 'Vue', 'TypeScript', 'Claude Code', 'MCP']) assert.match(skills, new RegExp(`<li[^>]*>${s}</li>`), s)
+})
