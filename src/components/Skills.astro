@@ -18,6 +18,10 @@ const groups = [
       </div>
     ))}
   </div>
+  <p class="weekends" data-r>
+    <span class="mono muted">Weekends</span>
+    <span>Unity / C# / Rust</span>
+  </p>
 </Section>
 
 <style>
@@ -25,6 +29,16 @@ const groups = [
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 40px;
+  }
+  .weekends {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line-strong);
+    color: var(--muted);
   }
   h3 {
     margin-bottom: 8px;

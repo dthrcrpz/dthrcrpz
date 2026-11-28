@@ -80,3 +80,10 @@ test('skills lists the four work groups', () => {
   for (const h of ['Languages', 'Frameworks', 'Data and infra', 'How I work with AI']) assert.ok(skills.includes(h), h)
   for (const s of ['Laravel', 'Vue', 'TypeScript', 'Claude Code', 'MCP']) assert.match(skills, new RegExp(`<li[^>]*>${s}</li>`), s)
 })
+
+test('weekend tools sit apart under their own label', () => {
+  const skills = section('skills')
+  const at = skills.indexOf('Weekends')
+  assert.ok(at > -1, 'no Weekends label in skills')
+  for (const s of ['Unity', 'C#', 'Rust']) assert.ok(skills.indexOf(s) > at, s)
+})
