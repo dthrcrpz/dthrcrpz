@@ -94,3 +94,13 @@ test('off the clock has three projects in progress', () => {
   assert.equal(wk.match(/in progress/g)?.length, 3)
   assert.match(wk, /Weekend projects\. Under wraps for now\./)
 })
+
+test('hidden names ship empty, announced as hidden', () => {
+  const bars = section('weekends').match(/<span class="redact[^"]*"[^>]*>[^<]*<\/span>/g) ?? []
+  assert.equal(bars.length, 3)
+  for (const b of bars) {
+    assert.match(b, /role="img"/)
+    assert.match(b, /aria-label="Name hidden"/)
+    assert.match(b, />\s*<\/span>$/)
+  }
+})
