@@ -1,0 +1,66 @@
+---
+import Section from './Section.astro'
+
+// names stay secret. the bars get random letters in the browser, real names never ship.
+const rows = [
+  { len: 11, what: 'A multiplayer game', stack: 'Unity · C#' },
+  { len: 7, what: 'A mobile app', stack: 'Mobile' },
+  { len: 9, what: 'A desktop app', stack: 'Rust' },
+]
+---
+<Section id="weekends" n="03" label="Weekends">
+  <h2 id="weekends-h" data-r>Off the clock</h2>
+  <ul class="rows">
+    {rows.map((r, i) => (
+      <li data-r>
+        <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h3><span class="redact" data-len={r.len} role="img" aria-label="Name hidden"></span></h3>
+          <p>{r.what} · <span class="status mono">in progress</span></p>
+        </div>
+        <span class="stack mono muted">{r.stack}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="note mono muted" data-r>Weekend projects. Under wraps for now.</p>
+</Section>
+
+<style>
+  .rows {
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 18px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li:first-child {
+    border-top: 1px solid var(--line);
+  }
+  h3 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    letter-spacing: -0.02em;
+  }
+  p {
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .note {
+    margin-top: 18px;
+  }
+</style>

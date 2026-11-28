@@ -87,3 +87,10 @@ test('weekend tools sit apart under their own label', () => {
   assert.ok(at > -1, 'no Weekends label in skills')
   for (const s of ['Unity', 'C#', 'Rust']) assert.ok(skills.indexOf(s) > at, s)
 })
+
+test('off the clock has three projects in progress', () => {
+  const wk = section('weekends')
+  assert.match(wk, /Off the clock/)
+  assert.equal(wk.match(/in progress/g)?.length, 3)
+  assert.match(wk, /Weekend projects\. Under wraps for now\./)
+})
