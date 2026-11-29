@@ -104,3 +104,12 @@ test('hidden names ship empty, announced as hidden', () => {
     assert.match(b, />\s*<\/span>$/)
   }
 })
+
+const allCss = () => page().match(/<style[^>]*>[\s\S]*?<\/style>/g)?.join('') +
+  walk(dist).filter(f => f.endsWith('.css')).map(f => readFileSync(f, 'utf8')).join('')
+
+test('scroll reveal only hides things when js is on', () => {
+  const css = allCss()
+  assert.match(css, /\.js \[data-r\]\{[^}]*opacity:0/)
+  assert.doesNotMatch(css, /(^|[},])\[data-r\]\{[^}]*opacity:0/)
+})

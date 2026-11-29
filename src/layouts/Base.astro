@@ -38,6 +38,8 @@ const {
     <Logo />
     <slot />
     <script>
+      import { wireReveal } from '../scripts/reveal.js'
+      wireReveal()
       requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')))
     </script>
   </body>
