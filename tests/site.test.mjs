@@ -113,3 +113,12 @@ test('scroll reveal only hides things when js is on', () => {
   assert.match(css, /\.js \[data-r\]\{[^}]*opacity:0/)
   assert.doesNotMatch(css, /(^|[},])\[data-r\]\{[^}]*opacity:0/)
 })
+
+test('contact fields are labelled and required', () => {
+  const c = section('contact')
+  for (const id of ['c-name', 'c-email', 'c-message']) {
+    assert.match(c, new RegExp(`<label[^>]*for="${id}"`), id)
+    assert.match(c, new RegExp(`id="${id}"[^>]*required|required[^>]*id="${id}"`), id)
+  }
+  assert.match(c, /type="email"/)
+})
