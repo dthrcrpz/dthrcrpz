@@ -45,5 +45,9 @@ export function wireRedactions() {
     row.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') peek(row, bar)
     })
+    // no hover on phones, so a tap does it
+    row.addEventListener('pointerup', e => {
+      if (e.pointerType !== 'mouse') peek(row, bar)
+    })
   }
 }
