@@ -16,6 +16,15 @@ import Section from './Section.astro'
   </div>
 </Section>
 
+<script>
+  import { wireContact } from '../scripts/contact.js'
+  wireContact(document.getElementById('contact-form'), {
+    service: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+    template: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+    key: import.meta.env.PUBLIC_EMAILJS_KEY,
+  })
+</script>
+
 <style>
   form {
     display: grid;
