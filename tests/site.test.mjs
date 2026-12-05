@@ -128,3 +128,10 @@ test('honeypot is out of the way for people', () => {
   assert.match(c, /<div[^>]*aria-hidden="true"[^>]*>\s*<label[^>]*for="c-website"/)
   assert.match(c, /<input[^>]*id="c-website"[^>]*tabindex="-1"[^>]*autocomplete="off"/)
 })
+
+test('github and linkedin open in a new tab safely', () => {
+  const c = section('contact')
+  for (const href of ['https://github.com/dthrcrpz', 'https://www.linkedin.com/in/']) {
+    assert.match(c, new RegExp(`<a[^>]*href="${href}[^"]*"[^>]*rel="noopener"[^>]*target="_blank"|<a[^>]*href="${href}[^"]*"[^>]*target="_blank"[^>]*rel="noopener"`), href)
+  }
+})

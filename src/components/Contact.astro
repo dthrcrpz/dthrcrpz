@@ -1,5 +1,10 @@
 ---
 import Section from './Section.astro'
+
+const links = [
+  { href: 'https://github.com/dthrcrpz', label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/dthrcrpz/', label: 'LinkedIn' },
+]
 ---
 <Section id="contact" n="04" label="Contact">
   <div data-r>
@@ -18,6 +23,9 @@ import Section from './Section.astro'
       <button class="send" type="submit">Send message</button>
       <p class="status mono" role="status" aria-live="polite"></p>
     </form>
+    <ul class="links mono">
+      {links.map(l => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+    </ul>
   </div>
 </Section>
 
@@ -81,6 +89,17 @@ import Section from './Section.astro'
     transition:
       transform 0.25s,
       background 0.25s;
+  }
+  .links {
+    display: flex;
+    gap: 20px;
+    margin-top: 26px;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .send:disabled {
     opacity: 0.6;
