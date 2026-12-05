@@ -122,3 +122,9 @@ test('contact fields are labelled and required', () => {
   }
   assert.match(c, /type="email"/)
 })
+
+test('honeypot is out of the way for people', () => {
+  const c = section('contact')
+  assert.match(c, /<div[^>]*aria-hidden="true"[^>]*>\s*<label[^>]*for="c-website"/)
+  assert.match(c, /<input[^>]*id="c-website"[^>]*tabindex="-1"[^>]*autocomplete="off"/)
+})

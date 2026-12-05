@@ -2,6 +2,7 @@ const ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send'
 
 export function toPayload(fields, env) {
   if (!env.service || !env.template || !env.key) return null
+  if (fields.website) return null // honeypot: people never see this field
   const clean = v => String(v ?? '').trim()
   return {
     service_id: env.service,

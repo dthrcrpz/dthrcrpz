@@ -16,3 +16,7 @@ test('toPayload builds the emailjs body with trimmed fields', () => {
 test('toPayload refuses when emailjs config is missing', () => {
   assert.equal(toPayload({ name: 'a', email: 'a@b.co', message: 'x' }, { ...env, key: undefined }), null)
 })
+
+test('toPayload drops bots that fill the honeypot', () => {
+  assert.equal(toPayload({ name: 'a', email: 'a@b.co', message: 'x', website: 'http://spam' }, env), null)
+})

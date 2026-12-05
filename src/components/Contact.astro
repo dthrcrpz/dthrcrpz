@@ -11,6 +11,10 @@ import Section from './Section.astro'
       <input id="c-email" name="email" type="email" placeholder="Email" autocomplete="email" required />
       <label class="sr-only" for="c-message">Message</label>
       <textarea id="c-message" name="message" placeholder="Message" rows="4" required></textarea>
+      <div class="hp" aria-hidden="true">
+        <label for="c-website">Website</label>
+        <input id="c-website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
       <button class="send" type="submit">Send message</button>
     </form>
   </div>
@@ -30,6 +34,13 @@ import Section from './Section.astro'
     display: grid;
     gap: 12px;
     max-width: 560px;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   input,
   textarea {
