@@ -16,6 +16,7 @@ import Section from './Section.astro'
         <input id="c-website" name="website" tabindex="-1" autocomplete="off" />
       </div>
       <button class="send" type="submit">Send message</button>
+      <p class="status mono" role="status" aria-live="polite"></p>
     </form>
   </div>
 </Section>
@@ -80,6 +81,17 @@ import Section from './Section.astro'
     transition:
       transform 0.25s,
       background 0.25s;
+  }
+  .send:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    min-height: 1.6em;
+    color: var(--muted);
+  }
+  .status[data-state='sent'] {
+    color: var(--accent-ink);
   }
   .send:hover {
     transform: translateY(-2px);
