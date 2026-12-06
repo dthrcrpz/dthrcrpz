@@ -141,3 +141,13 @@ test('footer has the copyright and the big logo', () => {
   assert.match(f, /© 2026 Deither Corpuz/)
   assert.match(f, /<use href="#dthr"/)
 })
+
+test('keyboard focus is visible', () => {
+  assert.match(allCss(), /:focus-visible\{outline:2px solid var\(--accent\)/)
+})
+
+test('reduced motion turns every animation off', () => {
+  const rm = allCss().match(/@media \(prefers-reduced-motion:\s?reduce\)\{[\s\S]*?\}\}/)?.[0] ?? ''
+  assert.match(rm, /animation:none!important/)
+  assert.match(rm, /transition:none!important/)
+})
