@@ -20,8 +20,8 @@ const { id, n, label } = Astro.props
   }
   .sec {
     display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 32px;
+    grid-template-columns: clamp(150px, 18vw, 220px) 1fr;
+    gap: clamp(20px, 3vw, 32px);
   }
   .label {
     position: sticky;
