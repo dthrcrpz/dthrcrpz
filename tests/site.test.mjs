@@ -135,3 +135,9 @@ test('github and linkedin open in a new tab safely', () => {
     assert.match(c, new RegExp(`<a[^>]*href="${href}[^"]*"[^>]*rel="noopener"[^>]*target="_blank"|<a[^>]*href="${href}[^"]*"[^>]*target="_blank"[^>]*rel="noopener"`), href)
   }
 })
+
+test('footer has the copyright and the big logo', () => {
+  const f = page().match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
+  assert.match(f, /© 2026 Deither Corpuz/)
+  assert.match(f, /<use href="#dthr"/)
+})
