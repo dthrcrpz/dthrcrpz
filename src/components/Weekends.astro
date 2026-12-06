@@ -106,6 +106,15 @@ const rows = [
     border-radius: 50%;
     background: var(--accent);
   }
+  @media (max-width: 767px) {
+    li {
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+    .stack {
+      display: none;
+    }
+  }
   .note {
     margin-top: 18px;
   }

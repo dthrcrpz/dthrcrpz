@@ -31,6 +31,15 @@ const { id, n, label } = Astro.props
   .body {
     min-width: 0;
   }
+  @media (max-width: 899px) {
+    .sec {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .label {
+      position: static;
+    }
+  }
   .body :global(h2) {
     font-size: clamp(30px, 4vw, 48px);
     line-height: 1.05;

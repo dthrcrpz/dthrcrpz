@@ -30,6 +30,15 @@ const groups = [
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 40px;
   }
+  @media (max-width: 767px) {
+    .skills {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    ul {
+      font-size: 18px;
+    }
+  }
   .weekends {
     display: flex;
     flex-wrap: wrap;
