@@ -151,3 +151,14 @@ test('reduced motion turns every animation off', () => {
   assert.match(rm, /animation:none!important/)
   assert.match(rm, /transition:none!important/)
 })
+
+test('meta tags for search and sharing', () => {
+  const h = page()
+  assert.match(h, /<title>Deither Corpuz · full-stack web developer<\/title>/)
+  assert.match(h, /<meta name="description" content="[^"]{50,}"/)
+  assert.match(h, /<link rel="canonical" href="https:\/\/dthrcrpz\.dev\/"/)
+  assert.match(h, /<meta property="og:image" content="https:\/\/dthrcrpz\.dev\/og\.png"/)
+  assert.match(h, /<meta name="twitter:card" content="summary_large_image"/)
+  assert.ok(existsSync(join(dist, 'og.png')))
+  assert.ok(existsSync(join(dist, 'sitemap-index.xml')))
+})
