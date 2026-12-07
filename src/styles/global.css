@@ -129,3 +129,19 @@ a:hover {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-r] {
+    opacity: 1;
+    transform: none;
+  }
+}
