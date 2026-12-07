@@ -162,3 +162,12 @@ test('meta tags for search and sharing', () => {
   assert.ok(existsSync(join(dist, 'og.png')))
   assert.ok(existsSync(join(dist, 'sitemap-index.xml')))
 })
+
+test('favicon is the logo', () => {
+  const h = page()
+  assert.match(h, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/)
+  assert.match(h, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/)
+  assert.match(readFileSync(join(dist, 'favicon.svg'), 'utf8'), /prefers-color-scheme: dark/)
+  assert.ok(existsSync(join(dist, 'apple-touch-icon.png')))
+  assert.ok(!existsSync(join(dist, 'favicon.png')))
+})
