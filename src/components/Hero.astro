@@ -1,0 +1,146 @@
+---
+const takes = [
+  { list: 'Specs, tests, tokens, agents.', punch: 'I keep them all in line.' },
+  { list: 'Toasts, bento grids, waffles, chips, breadcrumbs and kebabs.', punch: 'I serve them all.' },
+]
+const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
+---
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>Deither Corpuz · full-stack web developer</p>
+    <h1 class="say" aria-label={label} title="Play it again" tabindex="0">
+      {takes.map(t => (
+        <span class="take" aria-hidden="true">
+          <span class="list">{t.list}</span>
+          <span class="punch">{t.punch}</span>
+        </span>
+      ))}
+    </h1>
+    <p class="hint mono muted" aria-hidden="true">↺ click the headline to play it again</p>
+    <p class="lede" data-r>
+      I'm Deither Corpuz. I pick the stack that fits the problem, and <b>I ship with AI agents at my side</b>, reviewing every line.
+    </p>
+  </div>
+</header>
+
+<script>
+  import { wireHeadline } from '../scripts/headline.js'
+  wireHeadline(document.querySelector('.say'), document.querySelector('.hint'))
+</script>
+
+<style>
+  .hero {
+    padding: clamp(48px, 10vh, 130px) 0 clamp(56px, 10vh, 120px);
+  }
+  .eyebrow {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .dot {
+    flex: none;
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%,
+    to {
+      transform: scale(3.5);
+      opacity: 0;
+    }
+  }
+  .lede {
+    max-width: 44ch;
+    font-size: clamp(19px, 2.1vw, 24px);
+    line-height: 1.45;
+    margin-top: 36px;
+  }
+  .lede b {
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .say {
+    cursor: pointer;
+    display: grid;
+    gap: 0.5em;
+    line-height: 0.98;
+  }
+  .take,
+  .list,
+  .punch {
+    display: block;
+  }
+  .list {
+    letter-spacing: 0.015em;
+    word-spacing: 0.08em;
+    font-size: clamp(24px, 3.3vw, 44px);
+    line-height: 1.15;
+    color: var(--muted);
+    margin-bottom: 0.3em;
+    max-width: 24ch;
+  }
+  .punch {
+    font-size: clamp(44px, 7.4vw, 108px);
+    letter-spacing: -0.02em;
+  }
+  .say :global(.w) {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .say :global(.w > span) {
+    display: inline-block;
+  }
+  :global(.js) .say :global(.w > span) {
+    transform: translateY(110%);
+  }
+  :global(.js) .say :global(.take.on .w > span) {
+    transform: none;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--d) * 45ms);
+  }
+  :global(.js) .say.reset :global(.w > span) {
+    transition: none;
+  }
+  /* until the script wraps the words, keep the raw text hidden.
+     if the script never runs, show it anyway after a moment */
+  :global(.js) .say:not(.wired) .take {
+    opacity: 0;
+    animation: show 0s 2.5s forwards;
+  }
+  .hint {
+    margin-top: 14px;
+  }
+  :global(.js) .hint {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  :global(.js) .hint:global(.show) {
+    opacity: 1;
+  }
+  @keyframes show {
+    to {
+      opacity: 1;
+    }
+  }
+  .say :global(.acc) {
+    color: var(--accent);
+  }
+</style>

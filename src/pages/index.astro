@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Skills from '../components/Skills.astro'
+import Weekends from '../components/Weekends.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+import { links } from '../scripts/links.js'
+
+// tells google whose page this is
+const url = new URL('/', Astro.site).href
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Deither Corpuz',
+    alternateName: 'dthrcrpz',
+    url,
+    jobTitle: 'Full-stack web developer',
+    sameAs: links.map(l => l.href),
+  },
+}
+---
+<Base>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Nav />
+  <Hero />
+  <main>
+    <About />
+    <Skills />
+    <Weekends />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

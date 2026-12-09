@@ -1,0 +1,171 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #f3efe6;
+  --ink: #171614;
+  --muted: #6b665d;
+  --line: #d9d3c6;
+  --line-strong: #b9b1a2;
+  --accent: #0e7490;
+  --accent-ink: #0e7490;
+  --accent-on: #fff;
+  --hover: #ebe6da;
+
+  color-scheme: light;
+}
+
+[data-mode='dark'] {
+  --bg: #16150f;
+  --ink: #ece6d9;
+  --muted: #9a9384;
+  --line: #2b2922;
+  --line-strong: #4a463b;
+  --accent: #2fb8d0;
+  --accent-ink: #5ccfe2;
+  --accent-on: #0d0c09;
+  --hover: #1e1d17;
+
+  color-scheme: dark;
+}
+
+body {
+  font: 17px/1.6 var(--body);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+a:hover {
+  color: var(--accent-ink);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.js [data-r] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.js [data-r].in {
+  opacity: 1;
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-r] {
+    opacity: 1;
+    transform: none;
+  }
+  /* with no animations, the script-failed fallbacks below never fire */
+  .js .mark svg {
+    clip-path: none !important;
+  }
+  .js .take {
+    opacity: 1 !important;
+  }
+}
+
+/* safety net: if the reveal script never ran, just show everything */
+.late [data-r] {
+  opacity: 1;
+  transform: none;
+}
+
+.late .mark svg {
+  clip-path: none !important;
+}
+
+@media print {
+  .js [data-r] {
+    opacity: 1;
+    transform: none;
+  }
+}

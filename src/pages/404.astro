@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+---
+<Base title="Not found · Deither Corpuz" noindex>
+  <Nav />
+  <main class="wrap lost">
+    <p class="mono muted">404</p>
+    <h1>This page wandered off the clock.</h1>
+    <p class="msg">Whatever was here is gone, or it never existed. Could be under wraps too.</p>
+    <a class="home" href="/">Back to the homepage</a>
+    <span class="big" aria-hidden="true"><svg viewBox="0 0 436 383"><use href="#dthr" /></svg></span>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    position: relative;
+    min-height: 70vh;
+    padding-top: clamp(48px, 12vh, 140px);
+    padding-bottom: 80px;
+  }
+  h1 {
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 0.98;
+    max-width: 14ch;
+    margin: 16px 0 24px;
+  }
+  .msg {
+    max-width: 40ch;
+    font-size: 19px;
+    color: var(--muted);
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 28px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .home:hover {
+    background: var(--accent);
+    color: var(--accent-on);
+  }
+  .big {
+    position: absolute;
+    right: clamp(20px, 5vw, 48px);
+    bottom: 0;
+    width: min(280px, 36vw);
+    color: var(--line);
+    z-index: -1;
+  }
+</style>

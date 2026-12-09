@@ -1,0 +1,72 @@
+---
+import { Font } from 'astro:assets'
+import Logo from '../components/Logo.astro'
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+}
+
+const {
+  title = 'Deither Corpuz · full-stack web developer',
+  noindex = false,
+  description = 'Full-stack web developer. I pick the stack that fits the problem and ship with AI agents at my side, reviewing every line.',
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const image = new URL('/og.png', Astro.site).href
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="dthrcrpz" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Specs, tests, tokens, agents. I keep them all in line." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // set the theme before anything paints, so dark mode never flashes white
+      ;(() => {
+        const r = document.documentElement
+        let s = null
+        try { s = localStorage.getItem('dthr-mode') } catch (e) {}
+        r.dataset.mode = s === 'dark' || s === 'light' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        r.classList.add('js')
+        setTimeout(() => r.dataset.reveal || r.classList.add('late'), 3000)
+      })()
+    </script>
+    <Font cssVariable="--display" preload />
+    <Font cssVariable="--body" preload />
+    <Font cssVariable="--mono" />
+    <slot name="head" />
+  </head>
+  <body>
+    <Logo />
+    <slot />
+    <script>
+      import { wireReveal } from '../scripts/reveal.js'
+      wireReveal()
+      requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')))
+    </script>
+  </body>
+</html>

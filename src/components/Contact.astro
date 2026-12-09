@@ -1,0 +1,117 @@
+---
+import Section from './Section.astro'
+import { links } from '../scripts/links.js'
+---
+<Section id="contact" n="04" label="Contact">
+  <div data-r>
+    <h2 id="contact-h">Let's talk.</h2>
+    <form id="contact-form" method="post">
+      <label class="sr-only" for="c-name">Name</label>
+      <input id="c-name" name="name" placeholder="Name" autocomplete="name" required />
+      <label class="sr-only" for="c-email">Email</label>
+      <input id="c-email" name="email" type="email" placeholder="Email" autocomplete="email" required />
+      <label class="sr-only" for="c-message">Message</label>
+      <textarea id="c-message" name="message" placeholder="Message" rows="4" required></textarea>
+      <div class="hp" aria-hidden="true">
+        <label for="c-website">Website</label>
+        <input id="c-website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="send" type="submit" disabled>Send message</button>
+      <p class="status mono" role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p class="mono muted">The form needs JavaScript. GitHub or LinkedIn work too.</p></noscript>
+    <ul class="links mono">
+      {links.map(l => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+    </ul>
+  </div>
+</Section>
+
+<script>
+  import { wireContact } from '../scripts/contact.js'
+  wireContact(document.getElementById('contact-form'), {
+    service: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+    template: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+    key: import.meta.env.PUBLIC_EMAILJS_KEY,
+  })
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  input,
+  textarea {
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--line-strong);
+    border-radius: 0;
+    padding: 12px 0;
+    min-height: 44px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+  .send {
+    justify-self: start;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    min-height: 48px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--ink);
+    color: var(--bg);
+    cursor: pointer;
+    transition:
+      transform 0.25s,
+      background 0.25s;
+  }
+  .links {
+    display: flex;
+    gap: 20px;
+    margin-top: 26px;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .send:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    min-height: 1.6em;
+    color: var(--muted);
+  }
+  .status[data-state='sent'] {
+    color: var(--accent-ink);
+  }
+  .send:hover {
+    transform: translateY(-2px);
+    background: var(--accent);
+    color: var(--accent-on);
+  }
+</style>

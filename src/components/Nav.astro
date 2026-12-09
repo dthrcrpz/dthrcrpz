@@ -1,0 +1,106 @@
+---
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#weekends', label: 'Weekends' },
+  { href: '/#contact', label: 'Contact' },
+]
+---
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="/" aria-label="Deither Corpuz, home">
+      <svg viewBox="0 0 436 383" aria-hidden="true"><use href="#dthr" /></svg>
+    </a>
+    <div class="navr">
+      <ul class="mono">
+        {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <button class="mode" id="mode" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script>
+  import { wireToggle } from '../scripts/theme.js'
+  wireToggle(document.getElementById('mode'))
+</script>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+  }
+  .mark {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: 40px;
+    color: var(--accent);
+    transition: color 0.3s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .mark svg {
+    width: 100%;
+    height: auto;
+  }
+  :global(.js) .mark svg {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.6, 0, 0.2, 1) 0.1s;
+  }
+  :global(.ready) .mark svg {
+    clip-path: inset(0);
+  }
+  .mark:hover {
+    color: var(--ink);
+    transform: rotate(-6deg) scale(1.06);
+  }
+  .navr {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+  }
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  @media (max-width: 767px) {
+    ul {
+      display: none;
+    }
+  }
+  .mode {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.3s;
+  }
+  .mode:hover {
+    border-color: var(--accent);
+  }
+  .mode svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  :global([data-mode='dark']) .mode svg {
+    transform: rotate(180deg);
+  }
+</style>
