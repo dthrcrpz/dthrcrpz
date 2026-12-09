@@ -186,3 +186,25 @@ test('all javascript stays under 6 KB gzipped', async () => {
   const kb = gzipSync(inline + files).length / 1024
   assert.ok(kb < 6, `${kb.toFixed(2)} KB`)
 })
+
+test('contact form never sends a GET with the message in the url', () => {
+  const c = section('contact')
+  assert.match(c, /<form[^>]*method="post"/)
+  assert.match(c, /<button[^>]*class="send"[^>]*disabled|<button[^>]*disabled[^>]*class="send"/)
+})
+
+test('reduced motion still shows the logo and headline if scripts fail', () => {
+  const rm = allCss().match(/@media \(prefers-reduced-motion:\s?reduce\)\{[\s\S]*?\}\}/)?.[0] ?? ''
+  assert.match(rm, /\.mark svg\{clip-path:none!important\}/)
+  assert.match(rm, /\.take\{opacity:1!important\}/)
+})
+
+test('if the reveal script never runs, everything shows after a moment', () => {
+  const head = page().split('</head>')[0]
+  assert.match(head, /setTimeout\(.*late/)
+  assert.match(allCss(), /\.late \[data-r\]\{opacity:1/)
+})
+
+test('printing shows every section', () => {
+  assert.match(allCss(), /@media print\{[^@]*\[data-r\]\{opacity:1/)
+})

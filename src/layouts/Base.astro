@@ -52,6 +52,7 @@ const image = new URL('/og.png', Astro.site).href
         try { s = localStorage.getItem('dthr-mode') } catch (e) {}
         r.dataset.mode = s === 'dark' || s === 'light' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         r.classList.add('js')
+        setTimeout(() => r.dataset.reveal || r.classList.add('late'), 3000)
       })()
     </script>
     <Font cssVariable="--display" preload />

@@ -144,4 +144,28 @@ a:hover {
     opacity: 1;
     transform: none;
   }
+  /* with no animations, the script-failed fallbacks below never fire */
+  .js .mark svg {
+    clip-path: none !important;
+  }
+  .js .take {
+    opacity: 1 !important;
+  }
+}
+
+/* safety net: if the reveal script never ran, just show everything */
+.late [data-r] {
+  opacity: 1;
+  transform: none;
+}
+
+.late .mark svg {
+  clip-path: none !important;
+}
+
+@media print {
+  .js [data-r] {
+    opacity: 1;
+    transform: none;
+  }
 }

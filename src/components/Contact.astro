@@ -9,7 +9,7 @@ const links = [
 <Section id="contact" n="04" label="Contact">
   <div data-r>
     <h2 id="contact-h">Let's talk.</h2>
-    <form id="contact-form">
+    <form id="contact-form" method="post">
       <label class="sr-only" for="c-name">Name</label>
       <input id="c-name" name="name" placeholder="Name" autocomplete="name" required />
       <label class="sr-only" for="c-email">Email</label>
@@ -20,9 +20,10 @@ const links = [
         <label for="c-website">Website</label>
         <input id="c-website" name="website" tabindex="-1" autocomplete="off" />
       </div>
-      <button class="send" type="submit">Send message</button>
+      <button class="send" type="submit" disabled>Send message</button>
       <p class="status mono" role="status" aria-live="polite"></p>
     </form>
+    <noscript><p class="mono muted">The form needs JavaScript. GitHub or LinkedIn work too.</p></noscript>
     <ul class="links mono">
       {links.map(l => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
     </ul>

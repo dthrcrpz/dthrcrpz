@@ -1,5 +1,6 @@
 // fade things up once as they scroll into view
 export function wireReveal() {
+  document.documentElement.dataset.reveal = 'on'
   const els = document.querySelectorAll('[data-r]')
   if (!('IntersectionObserver' in window)) return els.forEach(el => el.classList.add('in'))
   const io = new IntersectionObserver(

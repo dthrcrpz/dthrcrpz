@@ -38,6 +38,7 @@ const MESSAGES = {
 export function wireContact(form, env) {
   const button = form.querySelector('button[type=submit]')
   const status = form.querySelector('.status')
+  button.disabled = false
   const show = state => {
     status.textContent = MESSAGES[state]
     status.dataset.state = state
