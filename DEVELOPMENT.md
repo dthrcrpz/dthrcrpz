@@ -23,7 +23,7 @@ Builds the site and checks the output (fonts, meta, js size, a11y bits) plus the
 
 ## Deploy
 
-Firebase Hosting serves `dist/`.
+Firebase Hosting serves `dist/`. Building also rewrites the Content-Security-Policy in `firebase.json` to match the inline scripts and styles, so always build before deploying and commit that change.
 
 ```sh
 npm run build

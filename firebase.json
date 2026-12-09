@@ -1,18 +1,43 @@
 {
-    "hosting": {
-        "site": "dthrcrpz",
-        "public": "dist",
-        "ignore": [],
+  "hosting": {
+    "site": "dthrcrpz",
+    "public": "dist",
+    "ignore": [],
+    "headers": [
+      {
+        "source": "**",
         "headers": [
-            {
-                "source": "**/*.@(js|css|svg|png|jpeg|jpg|webp|eot|otf|ttf|ttc|woff|woff2|font.css)",
-                "headers": [
-                    {
-                        "key": "Cache-Control",
-                        "value": "max-age=604800000"
-                    }
-                ]
-            }
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; script-src 'self' 'sha256-UsYvQ2kMILCAE6+pHlI10tidR/inenXcI64HpTSmM8s=' 'sha256-rEZxVVya3SofKKf/YDZcxzCNkNnYCmaHEMSxfSCdFWk=' 'sha256-YdjEB3sq/dzVwoCqvlFOtdoT6DvZiHKyrvq+fEDxNQQ=' 'sha256-kslZpMQxPCqUYJk/LAL6QuV7ud6lOT+3Pe10+yvZsnw=' 'sha256-fhDKPBKsvkHhNa+Z46En5tTUW1KlFTqi9gAd9s85f9c=' 'sha256-8K8/eMJ6PxtT+BYzw2JX37SySQhSB8kZkTDVpA8hD20='; style-src 'self' 'sha256-E+XjypXAk7aMGRGH7YmMNYvwE4Zp01fBWoVMPb73VSw=' 'sha256-7BKkVwUSbwiAq8fRmbqs+aACj/IW6FWuQ7g7iKjJ1r4=' 'sha256-W4qHE7mtqQ2lGUwNJIS/asGomPPFcq84Mphl/ATgKzE=' 'sha256-tIHMefT91QiqGcnt6gWVQdsaiD3r5YitKLkwmgfpMZ4=' 'sha256-9Pv0DKCuvkZOY9BYAlVgSONn3KoYrUh+THk+U4PitU0='; img-src 'self'; font-src 'self'; connect-src https://api.emailjs.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          }
         ]
-    }
+      },
+      {
+        "source": "**/*.@(js|css|svg|png|jpeg|jpg|webp|eot|otf|ttf|ttc|woff|woff2|font.css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=604800000"
+          }
+        ]
+      }
+    ]
+  }
 }

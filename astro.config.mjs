@@ -1,6 +1,8 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import { loadEnv } from 'vite'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { csp } from './src/scripts/csp.js'
 import { missingEmailjs } from './src/scripts/env.js'
 
 // the contact form can't send without these, so shout about it at build time
@@ -14,11 +16,24 @@ const emailjsCheck = {
   },
 }
 
+// the csp lists a hash per inline script and style, so refresh it in firebase.json on every build
+const cspHeader = {
+  name: 'csp-header',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const config = JSON.parse(readFileSync('firebase.json', 'utf8'))
+      const header = config.hosting.headers.flatMap(h => h.headers).find(h => h.key === 'Content-Security-Policy')
+      header.value = csp(['index.html', '404.html'].map(p => readFileSync(new URL(p, dir), 'utf8')))
+      writeFileSync('firebase.json', JSON.stringify(config, null, 2) + '\n')
+    },
+  },
+}
+
 export default defineConfig({
   site: 'https://dthrcrpz.dev',
   // one small page, so skip the extra css request
   build: { inlineStylesheets: 'always' },
-  integrations: [sitemap(), emailjsCheck],
+  integrations: [sitemap(), emailjsCheck, cspHeader],
   fonts: [
     {
       provider: fontProviders.fontsource(),

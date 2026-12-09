@@ -1,11 +1,18 @@
 ---
 import Section from './Section.astro'
 import { links } from '../scripts/links.js'
+const { PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID, PUBLIC_EMAILJS_KEY } = import.meta.env
 ---
 <Section id="contact" n="04" label="Contact">
   <div data-r>
     <h2 id="contact-h">Let's talk.</h2>
-    <form id="contact-form" method="post">
+    <form
+      id="contact-form"
+      method="post"
+      data-service={PUBLIC_EMAILJS_SERVICE_ID}
+      data-template={PUBLIC_EMAILJS_TEMPLATE_ID}
+      data-key={PUBLIC_EMAILJS_KEY}
+    >
       <label class="sr-only" for="c-name">Name</label>
       <input id="c-name" name="name" placeholder="Name" autocomplete="name" required />
       <label class="sr-only" for="c-email">Email</label>
@@ -28,11 +35,9 @@ import { links } from '../scripts/links.js'
 
 <script>
   import { wireContact } from '../scripts/contact.js'
-  wireContact(document.getElementById('contact-form'), {
-    service: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
-    template: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
-    key: import.meta.env.PUBLIC_EMAILJS_KEY,
-  })
+  // keys sit on the form so this script, and its csp hash, never changes with .env
+  const form = document.getElementById('contact-form')
+  wireContact(form, form.dataset)
 </script>
 
 <style>

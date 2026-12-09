@@ -88,6 +88,10 @@ textarea {
   white-space: nowrap;
 }
 
+.sprite {
+  position: absolute;
+}
+
 h1,
 h2,
 h3 {
