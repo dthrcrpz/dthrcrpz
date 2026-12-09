@@ -23,7 +23,7 @@ test('the csp is strict and still lets the contact form send', () => {
   const p = csp(pages)
   assert.doesNotMatch(p, /unsafe/)
   assert.match(p, /default-src 'none'/)
-  assert.match(p, /connect-src https:\/\/api\.emailjs\.com/)
+  assert.match(p, /connect-src 'self' https:\/\/api\.emailjs\.com/)
   assert.match(p, /frame-ancestors 'none'/)
 })
 

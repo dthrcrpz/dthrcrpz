@@ -16,7 +16,7 @@ export const csp = pages => [
   `style-src 'self' ${inline(pages, 'style')}`,
   "img-src 'self'",
   "font-src 'self'",
-  'connect-src https://api.emailjs.com',
+  "connect-src 'self' https://api.emailjs.com",
   "form-action 'self'",
   "base-uri 'none'",
   "frame-ancestors 'none'",
