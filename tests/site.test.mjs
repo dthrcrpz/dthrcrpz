@@ -171,3 +171,18 @@ test('favicon is the logo', () => {
   assert.ok(existsSync(join(dist, 'apple-touch-icon.png')))
   assert.ok(!existsSync(join(dist, 'favicon.png')))
 })
+
+test('404 page matches the site and links home', () => {
+  const h = page('404.html')
+  assert.match(h, /<use href="#dthr"/)
+  assert.match(h, /<a[^>]*href="\/"/)
+  assert.match(h, /<meta name="robots" content="noindex"/)
+})
+
+test('all javascript stays under 6 KB gzipped', async () => {
+  const { gzipSync } = await import('node:zlib')
+  const inline = (page().match(/<script[^>]*>[\s\S]*?<\/script>/g) ?? []).join('')
+  const files = walk(dist).filter(f => f.endsWith('.js')).map(f => readFileSync(f, 'utf8')).join('')
+  const kb = gzipSync(inline + files).length / 1024
+  assert.ok(kb < 6, `${kb.toFixed(2)} KB`)
+})

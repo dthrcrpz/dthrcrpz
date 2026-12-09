@@ -6,10 +6,12 @@ import '../styles/global.css'
 interface Props {
   title?: string
   description?: string
+  noindex?: boolean
 }
 
 const {
   title = 'Deither Corpuz · full-stack web developer',
+  noindex = false,
   description = 'Full-stack web developer. I pick the stack that fits the problem and ship with AI agents at my side, reviewing every line.',
 } = Astro.props
 
@@ -24,6 +26,7 @@ const image = new URL('/og.png', Astro.site).href
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
