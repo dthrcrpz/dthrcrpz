@@ -1,9 +1,22 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
+import { loadEnv } from 'vite'
+import { missingEmailjs } from './src/scripts/env.js'
+
+// the contact form can't send without these, so shout about it at build time
+const emailjsCheck = {
+  name: 'emailjs-check',
+  hooks: {
+    'astro:build:done': ({ logger }) => {
+      const missing = missingEmailjs({ ...loadEnv('production', process.cwd(), 'PUBLIC_'), ...process.env })
+      if (missing.length) logger.warn(`contact form won't send, missing ${missing.join(', ')} (see .env.example)`)
+    },
+  },
+}
 
 export default defineConfig({
   site: 'https://dthrcrpz.dev',
-  integrations: [sitemap()],
+  integrations: [sitemap(), emailjsCheck],
   fonts: [
     {
       provider: fontProviders.fontsource(),
