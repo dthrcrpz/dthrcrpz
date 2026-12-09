@@ -58,6 +58,7 @@ const image = new URL('/og.png', Astro.site).href
     <Font cssVariable="--display" preload />
     <Font cssVariable="--body" preload />
     <Font cssVariable="--mono" />
+    <slot name="head" />
   </head>
   <body>
     <Logo />

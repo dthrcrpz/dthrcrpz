@@ -208,3 +208,29 @@ test('if the reveal script never runs, everything shows after a moment', () => {
 test('printing shows every section', () => {
   assert.match(allCss(), /@media print\{[^@]*\[data-r\]\{opacity:1/)
 })
+
+test('robots.txt lets crawlers in and points to the sitemap', () => {
+  const r = page('robots.txt')
+  assert.match(r, /User-agent: \*\r?\nAllow: \//)
+  assert.match(r, /Sitemap: https:\/\/dthrcrpz\.dev\/sitemap-index\.xml/)
+})
+
+const jsonLd = p => {
+  const m = page(p).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  return m && JSON.parse(m[1])
+}
+
+test('json-ld says whose page this is', () => {
+  const d = jsonLd('index.html')
+  assert.ok(d, 'no json-ld')
+  assert.equal(d['@context'], 'https://schema.org')
+  assert.equal(d['@type'], 'ProfilePage')
+  assert.equal(d.mainEntity['@type'], 'Person')
+  assert.equal(d.mainEntity.name, 'Deither Corpuz')
+  assert.equal(d.mainEntity.url, 'https://dthrcrpz.dev/')
+  assert.deepEqual(d.mainEntity.sameAs, ['https://github.com/dthrcrpz', 'https://www.linkedin.com/in/dthrcrpz/'])
+})
+
+test('404 has no json-ld', () => {
+  assert.equal(jsonLd('404.html'), null)
+})
