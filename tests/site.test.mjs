@@ -234,3 +234,7 @@ test('json-ld says whose page this is', () => {
 test('404 has no json-ld', () => {
   assert.equal(jsonLd('404.html'), null)
 })
+
+test('css is inlined so nothing blocks the first paint', () => {
+  for (const p of ['index.html', '404.html']) assert.doesNotMatch(page(p), /<link rel="stylesheet"/, p)
+})

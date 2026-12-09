@@ -16,6 +16,8 @@ const emailjsCheck = {
 
 export default defineConfig({
   site: 'https://dthrcrpz.dev',
+  // one small page, so skip the extra css request
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap(), emailjsCheck],
   fonts: [
     {
