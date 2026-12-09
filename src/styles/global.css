@@ -93,7 +93,8 @@ h2,
 h3 {
   font-family: var(--display);
   font-weight: 400;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 ::selection {

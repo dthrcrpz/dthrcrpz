@@ -22,7 +22,7 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Gloock',
+      name: 'Young Serif',
       cssVariable: '--display',
       weights: [400],
       styles: ['normal'],

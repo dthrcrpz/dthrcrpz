@@ -87,17 +87,17 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
     display: block;
   }
   .list {
-    letter-spacing: 0.015em;
+    letter-spacing: 0;
     word-spacing: 0.08em;
     font-size: clamp(24px, 3.3vw, 44px);
     line-height: 1.15;
     color: var(--muted);
     margin-bottom: 0.3em;
-    max-width: 24ch;
+    max-width: 27ch;
   }
   .punch {
-    font-size: clamp(44px, 7.4vw, 108px);
-    letter-spacing: -0.02em;
+    font-size: clamp(40px, 6.8vw, 100px);
+    letter-spacing: -0.015em;
   }
   .say :global(.w) {
     display: inline-block;

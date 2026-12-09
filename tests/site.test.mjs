@@ -27,7 +27,7 @@ test('fonts are self-hosted and preloaded', () => {
   assert.ok(walk(dist).some(f => f.endsWith('.woff2')), 'no woff2 in dist')
   const html = page()
   assert.match(html, /<link rel="preload" href="[^"]+\.woff2" as="font"/)
-  assert.match(html, /Gloock/)
+  assert.match(html, /Young Serif/)
   assert.match(html, /Public Sans/)
 })
 
@@ -157,9 +157,9 @@ test('meta tags for search and sharing', () => {
   assert.match(h, /<title>Deither Corpuz · full-stack web developer<\/title>/)
   assert.match(h, /<meta name="description" content="[^"]{50,}"/)
   assert.match(h, /<link rel="canonical" href="https:\/\/dthrcrpz\.dev\/"/)
-  assert.match(h, /<meta property="og:image" content="https:\/\/dthrcrpz\.dev\/og\.png"/)
+  assert.match(h, /<meta property="og:image" content="https:\/\/dthrcrpz\.dev\/share\.png"/)
   assert.match(h, /<meta name="twitter:card" content="summary_large_image"/)
-  assert.ok(existsSync(join(dist, 'og.png')))
+  assert.ok(existsSync(join(dist, 'share.png')))
   assert.ok(existsSync(join(dist, 'sitemap-index.xml')))
 })
 
