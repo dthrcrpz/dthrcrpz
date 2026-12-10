@@ -62,7 +62,7 @@ test('both headline takes are in the html, no js needed', () => {
 })
 
 test('lede opens with the vintage line', () => {
-  const text = page().replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+  const text = page().replace(/<br[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
   assert.ok(text.includes("I wrote code by hand before it was vintage. I'm Deither Corpuz, from the generation that typed every line. Nobody does that anymore, me included. I still do the engineering."))
 })
 
@@ -89,7 +89,7 @@ test('weekend tools sit apart under their own label', () => {
   const skills = section('skills')
   const at = skills.indexOf('Weekends')
   assert.ok(at > -1, 'no Weekends label in skills')
-  for (const s of ['Unity', 'C#', 'Rust']) assert.ok(skills.indexOf(s) > at, s)
+  for (const s of ['Unity', 'C#', 'Rust', 'Blender']) assert.ok(skills.indexOf(s) > at, s)
 })
 
 test('off the clock has three projects in progress', () => {
