@@ -105,16 +105,17 @@ test('weekend tools sit apart under their own label', () => {
   for (const s of ['Unity', 'C#', 'Rust', 'Blender']) assert.ok(skills.indexOf(s) > at, s)
 })
 
-test('off the clock has three projects in progress', () => {
+test('off the clock shows what is cooking and what is done', () => {
   const wk = section('weekends')
   assert.match(wk, /Off the clock/)
-  assert.equal(wk.match(/in progress/g)?.length, 3)
+  const text = wk.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+  for (const t of ['A multiplayer game · in progress', 'A mobile game · in progress', '2 desktop apps · done', '3 browser extensions · done']) assert.ok(text.includes(t), t)
   assert.match(wk, /Weekend projects\. Under wraps for now\./)
 })
 
 test('hidden names ship empty, announced as hidden', () => {
   const bars = section('weekends').match(/<span class="redact[^"]*"[^>]*>[^<]*<\/span>/g) ?? []
-  assert.equal(bars.length, 3)
+  assert.equal(bars.length, 1 + 1 + 2 + 3)
   for (const b of bars) {
     assert.match(b, /role="img"/)
     assert.match(b, /aria-label="Name hidden"/)

@@ -19,8 +19,9 @@ I wrote code by hand before it was vintage. I'm Deither, from the generation tha
 ### Off the clock
 
 - `███████████` a multiplayer game, in Unity and C#
-- `███████` a mobile app
-- `█████████` a desktop app, in Rust
+- `███████` a mobile game
+- `█████████` `██████` 2 desktop apps, in Rust (done)
+- `████████` `█████` `██████████` 3 browser extensions (done)
 
 Weekend projects. Under wraps for now.
 

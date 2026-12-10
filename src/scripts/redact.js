@@ -19,18 +19,18 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // a shimmer runs across the bar and three fresh random letters show through for a sec.
 // still random, so nothing real ever leaks
-function peek(row, bar) {
-  if (calm() || row.classList.contains('peeking')) return
+function peek(bar) {
+  if (calm() || bar.classList.contains('peeking')) return
   const letters = [...bar.children]
   const picked = pickPeeks(letters.length, 3).map(i => letters[i])
-  row.classList.add('peeking')
+  bar.classList.add('peeking')
   picked.forEach((el, n) => {
     el.textContent = randomGlyphs(1)
     setTimeout(() => el.classList.add('peek'), 250 + n * 120)
   })
   setTimeout(() => {
     picked.forEach(el => el.classList.remove('peek'))
-    row.classList.remove('peeking')
+    bar.classList.remove('peeking')
   }, 1300)
 }
 
@@ -43,11 +43,11 @@ export function wireRedactions() {
     }
     const row = bar.closest('li')
     row.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'mouse') peek(row, bar)
+      if (e.pointerType === 'mouse') peek(bar)
     })
     // no hover on phones, so a tap does it
     row.addEventListener('pointerup', e => {
-      if (e.pointerType !== 'mouse') peek(row, bar)
+      if (e.pointerType !== 'mouse') peek(bar)
     })
   }
 }
