@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-I'm Deither. I build web apps full time. I pick the stack that fits the problem, and I ship with AI agents at my side, reviewing every line.
+I wrote code by hand before it was vintage. I'm Deither, from the generation that typed every line. **Nobody does that anymore, me included.** I still do the engineering.
 
 **[dthrcrpz.dev](https://dthrcrpz.dev)** · [LinkedIn](https://www.linkedin.com/in/dthrcrpz/)
 

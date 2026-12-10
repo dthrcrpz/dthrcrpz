@@ -61,9 +61,13 @@ test('both headline takes are in the html, no js needed', () => {
   for (const t of TAKES) assert.ok(text.includes(t), t)
 })
 
-test('lede says the AI line', () => {
+test('lede opens with the vintage line', () => {
   const text = page().replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  assert.ok(text.includes("I'm Deither Corpuz. I pick the stack that fits the problem, and I ship with AI agents at my side, reviewing every line."))
+  assert.ok(text.includes("I wrote code by hand before it was vintage. I'm Deither Corpuz, from the generation that typed every line. Nobody does that anymore, me included. I still do the engineering."))
+})
+
+test('nobody claims to review every line', () => {
+  assert.doesNotMatch(page(), /review(ing)? every/i)
 })
 
 const section = id => page().match(new RegExp(String.raw`<section[^>]*id="${id}"[\s\S]*?</section>`))?.[0] ?? ''
@@ -71,7 +75,7 @@ const section = id => page().match(new RegExp(String.raw`<section[^>]*id="${id}"
 test('about mentions weekends but no frameworks', () => {
   const about = section('about')
   assert.match(about, /On weekends I make games and apps in Unity, C# and Rust, just for fun\./)
-  assert.match(about, /Since late 2025/)
+  assert.match(about, /I know what I'm building\. The agents just type faster\./)
   for (const fw of ['Laravel', 'Vue', 'TypeScript']) assert.ok(!about.includes(fw), fw)
 })
 
