@@ -61,6 +61,10 @@ test('both headline takes are in the html, no js needed', () => {
   for (const t of TAKES) assert.ok(text.includes(t), t)
 })
 
+test('no replay hint under the headline', () => {
+  assert.doesNotMatch(page(), /play it again<|class="hint/)
+})
+
 test('lede opens with the vintage line', () => {
   const text = page().replace(/<br[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
   assert.ok(text.includes("I wrote code by hand before it was vintage. I'm Deither Corpuz, from the generation that typed every line. Nobody does that anymore, me included. I still do the engineering."))

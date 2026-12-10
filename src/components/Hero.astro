@@ -16,7 +16,6 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
         </span>
       ))}
     </h1>
-    <p class="hint mono muted" aria-hidden="true">↺ click the headline to play it again</p>
     <p class="lede" data-r>
       I wrote code by hand before it was vintage. <br>I'm <b>Deither Corpuz</b>, from the generation that typed every line. <br><b>Nobody does that anymore, me included.</b> <br>I still do the engineering.
     </p>
@@ -25,7 +24,7 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
 
 <script>
   import { wireHeadline } from '../scripts/headline.js'
-  wireHeadline(document.querySelector('.say'), document.querySelector('.hint'))
+  wireHeadline(document.querySelector('.say'))
 </script>
 
 <style>
@@ -130,16 +129,6 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
   :global(.js) .say:not(.wired) .take {
     opacity: 0;
     animation: show 0s 2.5s forwards;
-  }
-  .hint {
-    margin-top: 14px;
-  }
-  :global(.js) .hint {
-    opacity: 0;
-    transition: opacity 0.6s;
-  }
-  :global(.js) .hint:global(.show) {
-    opacity: 1;
   }
   @keyframes show {
     to {
