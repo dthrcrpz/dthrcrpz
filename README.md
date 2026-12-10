@@ -14,7 +14,7 @@ I wrote code by hand before it was vintage. I'm Deither, from the generation tha
 - **Languages:** TypeScript, JavaScript, PHP, SQL, HTML, CSS / SCSS
 - **Frameworks:** Laravel, Vue, Nuxt, Node.js, AdonisJS, Svelte, Astro, Tailwind
 - **Data and infra:** MySQL, Redis, Linux, Nginx, AWS, Firebase, Git
-- **With AI:** Claude Code, Claude API, MCP, agentic workflows, spec-driven, TDD
+- **With AI:** Claude Code, Claude API, MCP, context engineering, subagents, agent skills, scheduled agents, spec-driven, TDD
 
 ### Off the clock
 

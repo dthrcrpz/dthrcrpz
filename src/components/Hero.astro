@@ -18,7 +18,7 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
     </h1>
     <p class="hint mono muted" aria-hidden="true">↺ click the headline to play it again</p>
     <p class="lede" data-r>
-      I wrote code by hand before it was vintage. <br>I'm <b>Deither Corpuz</b>, from the generation that typed every line. <b>Nobody does that anymore, me included.</b><br>I still do the engineering.
+      I wrote code by hand before it was vintage. <br>I'm <b>Deither Corpuz</b>, from the generation that typed every line. <br><b>Nobody does that anymore, me included.</b> <br>I still do the engineering.
     </p>
   </div>
 </header>
@@ -70,6 +70,12 @@ const label = takes.map(t => `${t.list} ${t.punch}`).join(' ')
     font-size: clamp(19px, 2.1vw, 24px);
     line-height: 1.45;
     margin-top: 36px;
+  }
+  /* the hand-placed breaks only fit from tablets up */
+  @media (max-width: 639px) {
+    .lede br {
+      display: none;
+    }
   }
   .lede b {
     font-weight: 600;

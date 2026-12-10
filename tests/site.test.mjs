@@ -85,6 +85,19 @@ test('skills lists the four work groups', () => {
   for (const s of ['Laravel', 'Vue', 'TypeScript', 'Claude Code', 'MCP']) assert.match(skills, new RegExp(`<li[^>]*>${s}</li>`), s)
 })
 
+test('ai list names the real workflow', () => {
+  const text = section('skills').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  for (const s of ['Claude Code', 'Claude API', 'MCP', 'Context engineering', 'Subagents', 'Agent skills', 'Scheduled agents', 'Spec-driven', 'TDD']) assert.ok(text.includes(s), s)
+  assert.ok(!text.includes('Agentic workflows'))
+})
+
+test('lede line breaks switch off on phones without gluing words together', () => {
+  const lede = page().match(/<p class="lede"[\s\S]*?<\/p>/)[0]
+  assert.equal(lede.match(/<br/g).length, 3)
+  for (const before of lede.split(/<br[^>]*>/).slice(0, -1)) assert.match(before, /\s$/)
+  assert.match(allCss(), /@media \((max-width:\s?639px|width<=639px)\)\{[^}]*\.lede[^{]*br[^{]*\{display:none/)
+})
+
 test('weekend tools sit apart under their own label', () => {
   const skills = section('skills')
   const at = skills.indexOf('Weekends')
