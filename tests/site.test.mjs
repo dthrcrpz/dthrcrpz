@@ -74,7 +74,7 @@ const section = id => page().match(new RegExp(String.raw`<section[^>]*id="${id}"
 
 test('about mentions weekends but no frameworks', () => {
   const about = section('about')
-  assert.match(about, /On weekends I make games and apps in Unity, C# and Rust, just for fun\./)
+  assert.match(about, /On weekends, I make games and apps in Unity, C# and Rust, just for fun\./)
   assert.match(about, /I know what I'm building\. The agents just type faster\./)
   for (const fw of ['Laravel', 'Vue', 'TypeScript']) assert.ok(!about.includes(fw), fw)
 })
